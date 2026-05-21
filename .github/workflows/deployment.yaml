@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: finance-deployment
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: finance-app
+
+  template:
+    metadata:
+      labels:
+        app: finance-app
+
+    spec:
+      containers:
+      - name: finance-container
+        image: YOUR_DOCKERHUB_USERNAME/finance-tracker:latest
+
+        ports:
+        - containerPort: 5000
